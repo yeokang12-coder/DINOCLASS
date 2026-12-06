@@ -809,6 +809,9 @@ class StorageManager {
     student.score = Math.max(0, student.score + delta); // minimum score is 0
     const newStage = getStageByScore(student.score);
 
+    // 🐾 分数首次达到 1000，标记可领养宠物（不自动创建，等学生自己挑）
+    const petUnlocked = student.score >= 1000 && !student.pet;
+
     // Record history log
     const logItem = {
       id: 'log_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4),
@@ -833,8 +836,28 @@ class StorageManager {
       oldStage,
       newStage,
       hatched: oldStage.key === 'egg' && newStage.key !== 'egg',
-      leveledUp: newStage.key !== oldStage.key && delta > 0
+      leveledUp: newStage.key !== oldStage.key && delta > 0,
+      petUnlocked
     };
+  }
+
+  // 🐾 设置/更换宠物（达到 1000 分才可领养；已解锁的即使掉分也保留并允许更换）
+  setStudentPet(studentId, petType) {
+    const student = this.getStudentById(studentId);
+    if (!student) return null;
+    // 🔒 宠物选定后永久锁定，不可更换
+    if (student.pet && student.pet.type) return null;
+    if ((student.score || 0) < 1000) return null;
+
+    const types = (typeof DINO_DATA !== 'undefined' && Array.isArray(DINO_DATA.PET_TYPES)) ? DINO_DATA.PET_TYPES : [];
+    if (!types.some(p => p.key === petType)) return null;
+
+    student.pet = {
+      type: petType,
+      unlockedAt: (student.pet && student.pet.unlockedAt) || Date.now()
+    };
+    this.save();
+    return student.pet;
   }
 
   deleteStudent(id) {

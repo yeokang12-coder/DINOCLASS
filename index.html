@@ -11,7 +11,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <link rel="stylesheet" href="css/style.css?v=6.0.5">
+  <link rel="stylesheet" href="css/style.css?v=6.0.9">
 </head>
 <body>
 
@@ -21,7 +21,7 @@
       <img class="brand-logo-img" src="icon.jpg" alt="DinoClass">
       <div class="brand-text">
         <div class="brand-title">DinoClass</div>
-        <span class="brand-tag" title="v6.0.5 · 试衣间阶段与装备载入修正 · GPU极速流畅防闪烁 🚀">v6.0.5 试衣间修正版 🚀</span>
+        <span class="brand-tag" title="v6.0.9 · 矢量宠物伙伴（恐龙同款画风 · 1000分领养 · 选定锁定）· GPU极速流畅防闪烁 🚀">v6.0.9 矢量宠物版 🚀</span>
       </div>
 
       <!-- 🏫 多班级极速切换器 (Multi-Class Switcher) -->
@@ -1275,6 +1275,18 @@
     </div>
   </div>
 
+  <!-- Modal: 🐾 宠物伙伴选择器（分数达到 1000 分后可领养，学生自选） -->
+  <div class="modal-overlay" id="modal-pet-picker">
+    <div class="modal-card pet-picker-card">
+      <div class="modal-header">
+        <div class="modal-title" id="pet-picker-title">🐾 选择宠物伙伴</div>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="pet-picker-hint">挑一只陪你一起上学的小伙伴吧。⚠️ 选定后不可更换，请慎重挑选。</div>
+      <div class="pet-picker-grid" id="pet-picker-grid"></div>
+    </div>
+  </div>
+
   <!-- Modal 5: 学生详情与更改种族弹窗 -->
   <div class="modal-overlay" id="modal-student-detail">
     <div class="modal-card">
@@ -1665,12 +1677,12 @@
   <!-- Firebase Realtime Database SDK (Compat v9) -->
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
-  <script src="js/firebase_sync.js?v=6.0.5"></script>
-  <script src="js/sound.js?v=6.0.5"></script>
-  <script src="js/confetti.js?v=6.0.5"></script>
-  <script src="js/dino_data.js?v=6.0.5"></script>
-  <script src="js/storage.js?v=6.0.5"></script>
-  <script src="js/app.js?v=6.0.5"></script>
+  <script src="js/firebase_sync.js?v=6.0.9"></script>
+  <script src="js/sound.js?v=6.0.9"></script>
+  <script src="js/confetti.js?v=6.0.9"></script>
+  <script src="js/dino_data.js?v=6.0.9"></script>
+  <script src="js/storage.js?v=6.0.9"></script>
+  <script src="js/app.js?v=6.0.9"></script>
 
   <!-- 🎮 DinoClass Welcome Play Gate Splash Overlay -->
   <div class="welcome-overlay" id="welcome-gate">
@@ -1694,7 +1706,7 @@
     }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('service-worker.js?v=6.0.5')
+        navigator.serviceWorker.register('service-worker.js?v=6.0.9')
           .then(reg => {
             console.log('DinoClass PWA ServiceWorker registered:', reg.scope);
             if (typeof reg.update === 'function') reg.update();

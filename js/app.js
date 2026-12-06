@@ -326,6 +326,30 @@ class DinoApp {
     }).join('');
   }
 
+  // 🐾 宠物伙伴渲染（方案 B：纯 CSS 呼吸浮动；极速模式下静止但保留显示；未解锁不生成 DOM）
+  getPetRenderInfo(s) {
+    if (!s) return '';
+    const types = (typeof DINO_DATA !== 'undefined' && Array.isArray(DINO_DATA.PET_TYPES)) ? DINO_DATA.PET_TYPES : [];
+
+    // 已领养：显示宠物，点击可更换
+    if (s.pet && s.pet.type) {
+      const pet = types.find(p => p.key === s.pet.type);
+      if (pet) {
+        let h = 0;
+        const sid = String(s.id || '');
+        for (let i = 0; i < sid.length; i++) h = (h * 31 + sid.charCodeAt(i)) % 1000;
+        const delay = ((h % 12) * 0.15).toFixed(2);
+        return `<div class="dino-pet dino-pet-locked" style="animation-delay:${delay}s" title="已领养 · 不可更换" onclick="event.stopPropagation(); window.dinoApp.openPetPicker('${s.id}')">${generatePetSVG(pet.key, 48)}</div>`;
+      }
+    }
+
+    // 达标但未领养：显示待领养入口
+    if ((s.score || 0) >= 1000) {
+      return `<div class="dino-pet dino-pet-pending" title="点击领养宠物伙伴" onclick="event.stopPropagation(); window.dinoApp.openPetPicker('${s.id}')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 3"/><ellipse cx="8.8" cy="8.6" rx="1.7" ry="2.1" fill="currentColor"/><ellipse cx="15.2" cy="8.6" rx="1.7" ry="2.1" fill="currentColor"/><ellipse cx="5.9" cy="12.2" rx="1.35" ry="1.7" fill="currentColor"/><ellipse cx="18.1" cy="12.2" rx="1.35" ry="1.7" fill="currentColor"/><path d="M12 12.4c-2.1 0-3.6 1.6-3.6 3.3 0 1.4 1.6 2.3 3.6 2.3s3.6-.9 3.6-2.3c0-1.7-1.5-3.3-3.6-3.3Z" fill="currentColor"/></svg></div>`;
+    }
+    return '';
+  }
+
   // View 1: Render Console Cards
   renderConsoleCards() {
     const grid = document.getElementById('console-cards-grid');
@@ -390,6 +414,7 @@ class DinoApp {
 
           <div class="dino-avatar-wrap" style="position:relative;" onclick="window.dinoApp.triggerDinoClick(this, '${s.id}')" title="${hasDialogue ? '点击看恐龙台词' : '点击抚摸可爱恐龙'}">
             ${svgHtml}
+            ${this.getPetRenderInfo(s)}
             ${hasDialogue ? `<div class="dino-dialogue-bubble" id="bubble-${s.id}">💬 ${s.customDialogue}</div>` : ''}
           </div>
 
@@ -564,10 +589,74 @@ class DinoApp {
       this.renderConsoleCards();
     }
 
+    // 🐾 首次达到 1000 分：提示可领养，并在卡片上就地插入「待领养」入口（不整卡重绘）
+    if (result.petUnlocked) {
+      const wrap = document.querySelector(`#card-${studentId} .dino-avatar-wrap`);
+      if (wrap && !wrap.querySelector('.dino-pet')) {
+        wrap.insertAdjacentHTML('beforeend', this.getPetRenderInfo(result.student));
+      }
+      this.showToast(`🐾 ${result.student.name} 达到 1000 分，可以领养宠物伙伴啦！`);
+    }
+
     // Check for Hatching or Level Up Celebration!
     if (result.hatched || result.leveledUp) {
       this.triggerCelebrationModal(result);
     }
+  }
+
+  // 🐾 打开宠物伙伴选择器
+  openPetPicker(studentId) {
+    const student = window.storageMgr ? window.storageMgr.getStudentById(studentId) : null;
+    if (!student) return;
+    // 🔒 已选定宠物：不再允许更换
+    if (student.pet && student.pet.type) {
+      this.showToast('🐾 宠物伙伴选定后就不能更换啦');
+      return;
+    }
+    if ((student.score || 0) < 1000) {
+      this.showToast('🐾 分数达到 1000 分才能领养宠物伙伴哦');
+      return;
+    }
+
+    const modal = document.getElementById('modal-pet-picker');
+    const grid = document.getElementById('pet-picker-grid');
+    const title = document.getElementById('pet-picker-title');
+    if (!modal || !grid) return;
+
+    modal.dataset.studentId = studentId;
+    if (title) title.textContent = `🐾 为 ${student.name} 选择宠物伙伴`;
+
+    const types = (typeof DINO_DATA !== 'undefined' && Array.isArray(DINO_DATA.PET_TYPES)) ? DINO_DATA.PET_TYPES : [];
+    const current = student.pet && student.pet.type;
+    grid.innerHTML = types.map(p => `
+      <button type="button" class="pet-option ${current === p.key ? 'active' : ''}" onclick="window.dinoApp.selectPet('${studentId}', '${p.key}')">
+        <span class="pet-option-img">${generatePetSVG(p.key, 60)}</span>
+        <span class="pet-option-name">${p.name}</span>
+      </button>
+    `).join('');
+
+    modal.classList.add('active');
+    if (window.soundCtrl && typeof window.soundCtrl.playClick === 'function') window.soundCtrl.playClick();
+  }
+
+  // 🐾 选定宠物（免费更换，不扣积分）
+  selectPet(studentId, petType) {
+    const saved = window.storageMgr ? window.storageMgr.setStudentPet(studentId, petType) : null;
+    if (!saved) {
+      this.showToast('⚠️ 宠物设置失败，请确认分数已达到 1000 分');
+      return;
+    }
+
+    const modal = document.getElementById('modal-pet-picker');
+    if (modal) modal.classList.remove('active');
+
+    if (window.soundCtrl && typeof window.soundCtrl.playLevelUp === 'function') window.soundCtrl.playLevelUp();
+    if (window.confettiFX && typeof window.confettiFX.launch === 'function') window.confettiFX.launch(40);
+
+    this.renderConsoleCards();
+    const types = (typeof DINO_DATA !== 'undefined' && Array.isArray(DINO_DATA.PET_TYPES)) ? DINO_DATA.PET_TYPES : [];
+    const pet = types.find(p => p.key === petType);
+    this.showToast(`🎉 已领养${pet ? pet.name : '宠物'}，选定后不可更换`);
   }
 
   // In-Place Card-Level Evolution FX (非遮挡、仅在该恐龙卡片上触发酷炫进化)

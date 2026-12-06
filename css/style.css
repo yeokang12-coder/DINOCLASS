@@ -5558,6 +5558,136 @@ body.is-ipad-device .angel-wing-anim-right {
   will-change: transform;
 }
 
+/* ═══════════════════════════════════════════════════════════════
+   🐾 v6.0.6 宠物伙伴（方案 B：纯 CSS 呼吸浮动，极速模式静止）
+   每张卡片最多 1 只；未解锁不生成 DOM；无 JS 循环、无图片请求
+   ═══════════════════════════════════════════════════════════════ */
+.dino-pet {
+  position: absolute;
+  right: -4px;
+  bottom: -2px;
+  width: 42px;
+  height: 42px;
+  z-index: 12;
+  cursor: pointer;
+  user-select: none;
+  pointer-events: auto;
+  animation: petBreathe 2.6s ease-in-out infinite;
+}
+
+.dino-pet svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.pet-option-img svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+@keyframes petBreathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%      { transform: translateY(-4px) scale(1.06); }
+}
+
+.dino-pet-pending {
+  color: rgba(255, 255, 255, 0.62);
+  padding: 7px;
+  box-sizing: border-box;
+  opacity: 0.7;
+  animation: petBreathe 2.6s ease-in-out infinite, petPendingPulse 1.8s ease-in-out infinite;
+}
+
+.dino-pet-pending svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 已领养锁定：光标改为普通箭头，点击仅提示不可更换 */
+.dino-pet-locked {
+  cursor: default;
+}
+
+@keyframes petPendingPulse {
+  0%, 100% { opacity: 0.45; }
+  50%      { opacity: 0.95; }
+}
+
+/* 极速流畅模式：宠物保留显示，但完全静止（零动画负担） */
+body.perf-mode-performance .dino-pet,
+body.perf-mode-performance .dino-pet-pending {
+  animation: none !important;
+  opacity: 0.9;
+}
+
+/* ── 宠物选择器弹窗 ── */
+.pet-picker-card {
+  max-width: 440px;
+  width: 92vw;
+}
+
+.pet-picker-hint {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+
+.pet-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pet-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 12px 4px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border-glass, rgba(255, 255, 255, 0.16));
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  font-family: inherit;
+}
+
+.pet-option:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.pet-option.active {
+  border-color: var(--accent-gold, #ffd166);
+  background: rgba(255, 209, 102, 0.12);
+}
+
+.pet-option-img {
+  width: 56px;
+  height: 56px;
+  display: block;
+  pointer-events: none;
+}
+
+.pet-option-name {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 480px) {
+  .pet-picker-grid { gap: 8px; }
+  .pet-option { padding: 10px 2px 8px; }
+  .pet-option-img { width: 46px; height: 46px; }
+  .pet-option-img svg { width: 100%; height: 100%; }
+}
+
 
 
 

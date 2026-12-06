@@ -106,6 +106,18 @@ const DINO_DATA = {
     '破蛋先锋', '劳动小能手', '全勤达人', '热心助人星'
   ],
 
+  // 🐾 宠物伙伴（分数达到 1000 分后可领养，学生自选；与恐龙同款矢量造型）
+  PET_TYPES: [
+    { key: 'cat',     name: '小猫' },
+    { key: 'dog',     name: '小狗' },
+    { key: 'rabbit',  name: '小兔' },
+    { key: 'bird',    name: '小鸟' },
+    { key: 'fox',     name: '小狐' },
+    { key: 'panda',   name: '熊猫' },
+    { key: 'chick',   name: '小鸡' },
+    { key: 'hamster', name: '仓鼠' }
+  ],
+
   MOOD_QUOTES: [
     '😋 想要加分小零食~',
     '😴 正在打盹中，别吵我',
@@ -2161,5 +2173,152 @@ function generateDinoSVG(speciesKey, stageKey, equipped = {}) {
       <circle cx="58" cy="48" r="2" fill="#000"/>
     </svg>`;
   }
+}
+
+/* ===========================================================================
+   🐾 PET SVG ENGINE — 与恐龙同款 Q 版造型
+   共用部件模板：大头 + 身体 + 小短手 + 小短脚 + 尾巴 + 双高光大眼 + 腮红 + 微笑
+   每只宠物仅替换配色 / 耳朵 / 尾巴 / 面部特征
+   =========================================================================== */
+function generatePetSVG(petKey, size = 48) {
+  const pid = 'pet' + Math.floor(Math.random() * 99999);
+  const P = {
+    cat: {
+      c: ['#ffe2b4', '#ffab4a', '#e8760f', '#c9630c'],
+      belly: 'rgba(255,255,255,0.42)',
+      ear: `<path d="M12.5 13.6 Q10.4 4.6 12.3 3.1 Q14.4 1.9 20.7 9.4 Z" fill="#f0860f" stroke="#c9630c" stroke-width="1" stroke-linejoin="round"/>
+            <path d="M35.5 13.6 Q37.6 4.6 35.7 3.1 Q33.6 1.9 27.3 9.4 Z" fill="#f0860f" stroke="#c9630c" stroke-width="1" stroke-linejoin="round"/>
+            <path d="M14.2 11.9 Q12.7 6 13.8 5.1 Q14.9 4.4 19.1 9.9 Z" fill="#ffd0a9"/>
+            <path d="M33.8 11.9 Q35.3 6 34.2 5.1 Q33.1 4.4 28.9 9.9 Z" fill="#ffd0a9"/>`,
+      tail: `<path d="M34,38 Q42.5,36.5 43.5,30 Q40.5,29 37.4,33 Q35.4,35.4 33,36.4 Z" fill="url(#${pid})" stroke="#c9630c" stroke-width="0.9" stroke-linejoin="round"/>`,
+      face: `<path d="M24 22.7 l-1.5 1.2 h3 Z" fill="#ec7b8c"/>
+             <path d="M21.3 25.5 Q24 27.6 26.7 25.5" stroke="#c9630c" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+             <polygon points="21.7,25.3 22.7,27.7 23.7,25.3" fill="#ffffff" stroke="#c9630c" stroke-width="0.5"/>
+             <polygon points="24.5,25.3 25.5,27.7 26.5,25.3" fill="#ffffff" stroke="#c9630c" stroke-width="0.5"/>
+             <path d="M12.3 21.5 L8.7 20.9 M12.3 23.5 L8.8 24.1" stroke="#c9630c" stroke-width="0.7" fill="none" stroke-linecap="round" opacity="0.32"/>
+             <path d="M35.7 21.5 L39.3 20.9 M35.7 23.5 L39.2 24.1" stroke="#c9630c" stroke-width="0.7" fill="none" stroke-linecap="round" opacity="0.32"/>`
+    },
+    dog: {
+      c: ['#ffe0b8', '#e8a560', '#b4691f', '#8a4a12'],
+      belly: 'rgba(255,255,255,0.40)',
+      ear: `<ellipse cx="11.4" cy="17" rx="4.3" ry="7.2" fill="#a8561f" stroke="#7c3f14" stroke-width="1" transform="rotate(-18 11.4 17)"/>
+            <ellipse cx="36.6" cy="17" rx="4.3" ry="7.2" fill="#a8561f" stroke="#7c3f14" stroke-width="1" transform="rotate(18 36.6 17)"/>`,
+      tail: `<path d="M33,37 Q40,34 42.5,28 Q38,30 36,33.5 Z" fill="url(#${pid})" stroke="#8a4a12" stroke-width="0.9" stroke-linejoin="round"/>`,
+      face: `<ellipse cx="24" cy="23.4" rx="2.1" ry="1.7" fill="#3f2a1a"/>
+             <path d="M24 25 Q21 28 18 26 M24 25 Q27 28 30 26" stroke="#8a4a12" stroke-width="1" fill="none" stroke-linecap="round"/>
+             <ellipse cx="24" cy="28" rx="2.3" ry="2.9" fill="#ff7b8a" stroke="#e86170" stroke-width="0.5"/>`
+    },
+    rabbit: {
+      c: ['#ffffff', '#fde8f0', '#f9a8d4', '#e98ab5'],
+      belly: 'rgba(255,255,255,0.65)',
+      ear: `<ellipse cx="17.4" cy="8.4" rx="3.7" ry="8.8" fill="#ffffff" stroke="#f9a8d4" stroke-width="1"/>
+            <ellipse cx="30.6" cy="8.4" rx="3.7" ry="8.8" fill="#ffffff" stroke="#f9a8d4" stroke-width="1"/>
+            <ellipse cx="17.4" cy="8.4" rx="2" ry="6.4" fill="#fbcfe8"/>
+            <ellipse cx="30.6" cy="8.4" rx="2" ry="6.4" fill="#fbcfe8"/>`,
+      tail: `<circle cx="35.4" cy="37.6" r="3.2" fill="#ffffff" stroke="#f9a8d4" stroke-width="0.8"/>`,
+      face: `<path d="M24 22.8 l-1.8 1.4 h3.6 Z" fill="#f472b6"/>
+             <path d="M24 24.2 v2.2" stroke="#e98ab5" stroke-width="0.8"/>
+             <rect x="21.5" y="26.4" width="2.5" height="3.5" rx="0.6" fill="#ffffff" stroke="#f9a8d4" stroke-width="0.5"/>
+             <rect x="24.4" y="26.4" width="2.5" height="3.5" rx="0.6" fill="#ffffff" stroke="#f9a8d4" stroke-width="0.5"/>`
+    },
+    bird: {
+      c: ['#e0f2fe', '#7dd3fc', '#0284c7', '#0369a1'],
+      belly: 'rgba(255,255,255,0.62)',
+      ear: `<path d="M22.6 9 Q22 3.6 25.4 2.4 M25.6 9 Q28.4 4.4 30.8 5.4" stroke="#0ea5e9" stroke-width="2.1" fill="none" stroke-linecap="round"/>`,
+      tail: `<path d="M33,36.5 Q40,37.5 42,42 Q37,42 34,39.6 Z" fill="#0284c7" stroke="#0369a1" stroke-width="0.8" stroke-linejoin="round"/>`,
+      face: `<polygon points="24,22.2 20.2,24.6 24,26.8 27.8,24.6" fill="#fb923c" stroke="#ea580c" stroke-width="0.8" stroke-linejoin="round"/>
+             <path d="M21.4 28.6 Q24 30.2 26.6 28.6" stroke="#0369a1" stroke-width="1" fill="none" stroke-linecap="round"/>`,
+      bodyDeco: `<ellipse cx="15.4" cy="33.6" rx="3.4" ry="5.2" fill="#38bdf8" stroke="#0369a1" stroke-width="0.8" transform="rotate(-24 15.4 33.6)"/>
+                 <ellipse cx="32.6" cy="33.6" rx="3.4" ry="5.2" fill="#38bdf8" stroke="#0369a1" stroke-width="0.8" transform="rotate(24 32.6 33.6)"/>`
+    },
+    fox: {
+      c: ['#ffedd5', '#fb923c', '#ea580c', '#9a3412'],
+      belly: 'rgba(255,255,255,0.55)',
+      ear: `<path d="M11 14 Q9 3 11.2 2 Q13.6 1 21 10 Z" fill="#ea580c" stroke="#9a3412" stroke-width="1" stroke-linejoin="round"/>
+            <path d="M37 14 Q39 3 36.8 2 Q34.4 1 27 10 Z" fill="#ea580c" stroke="#9a3412" stroke-width="1" stroke-linejoin="round"/>
+            <path d="M12.8 11.6 Q11.4 5.6 12.2 4.8 Q13.2 4.2 17.4 10.2 Z" fill="#fed7aa"/>
+            <path d="M35.2 11.6 Q36.6 5.6 35.8 4.8 Q34.8 4.2 30.6 10.2 Z" fill="#fed7aa"/>`,
+      tail: `<path d="M34,38 Q45,36 46,26 Q42,22 38,28 Q34.5,32 32,36 Z" fill="url(#${pid})" stroke="#9a3412" stroke-width="1" stroke-linejoin="round"/>
+             <path d="M44.6,28.5 Q46,26 46,24 Q44,25.4 43,27.6 Z" fill="#ffffff"/>`,
+      face: `<ellipse cx="17.6" cy="24.6" rx="4.4" ry="3.4" fill="#fff7ed" opacity="0.92"/>
+             <ellipse cx="30.4" cy="24.6" rx="4.4" ry="3.4" fill="#fff7ed" opacity="0.92"/>
+             <ellipse cx="24" cy="23.8" rx="2" ry="1.5" fill="#3f2a1a"/>
+             <path d="M24 25.2 Q21 27.8 18.6 26 M24 25.2 Q27 27.8 29.4 26" stroke="#9a3412" stroke-width="1" fill="none" stroke-linecap="round"/>
+             <path d="M21.4 28 Q24 29.6 26.6 28" stroke="#9a3412" stroke-width="1" fill="none" stroke-linecap="round"/>`
+    },
+    panda: {
+      c: ['#ffffff', '#f8fafc', '#cbd5e1', '#94a3b8'],
+      belly: 'rgba(148,163,184,0.18)',
+      ear: `<circle cx="12.4" cy="10.4" r="5" fill="#1f2937"/>
+            <circle cx="35.6" cy="10.4" r="5" fill="#1f2937"/>`,
+      tail: `<circle cx="35.4" cy="38" r="3" fill="#1f2937"/>`,
+      face: `<ellipse cx="18.5" cy="18.5" rx="5.2" ry="5.8" fill="#1f2937" opacity="0.92"/>
+             <ellipse cx="29.5" cy="18.5" rx="5.2" ry="5.8" fill="#1f2937" opacity="0.92"/>
+             <ellipse cx="24" cy="24" rx="2.2" ry="1.6" fill="#1f2937"/>
+             <path d="M24 25.6 Q21 28.2 18.6 26.2 M24 25.6 Q27 28.2 29.4 26.2" stroke="#4b5563" stroke-width="1" fill="none" stroke-linecap="round"/>
+             <path d="M21.6 28.4 Q24 30 26.4 28.4" stroke="#4b5563" stroke-width="1" fill="none" stroke-linecap="round"/>`,
+      limbColor: '#1f2937'
+    },
+    chick: {
+      c: ['#fef9c3', '#fde047', '#eab308', '#ca8a04'],
+      belly: 'rgba(255,255,255,0.5)',
+      ear: `<path d="M20.8 9 Q19.6 4.2 23 6 Q24.4 2.4 27 5 Q30 3.6 29 9 Z" fill="#ef4444" stroke="#b91c1c" stroke-width="0.8" stroke-linejoin="round"/>`,
+      tail: `<path d="M33,36 Q40,34 41,29 Q37,31 35,34 Z" fill="#f59e0b" stroke="#ca8a04" stroke-width="0.8" stroke-linejoin="round"/>`,
+      face: `<polygon points="24,22.4 20.4,24.8 24,26.6 27.6,24.8" fill="#fb923c" stroke="#ea580c" stroke-width="0.8" stroke-linejoin="round"/>
+             <path d="M21.6 28.6 Q24 30.2 26.4 28.6" stroke="#ca8a04" stroke-width="1" fill="none" stroke-linecap="round"/>`,
+      bodyDeco: `<ellipse cx="15.4" cy="33.6" rx="3.4" ry="5" fill="#facc15" stroke="#ca8a04" stroke-width="0.8" transform="rotate(-24 15.4 33.6)"/>
+                 <ellipse cx="32.6" cy="33.6" rx="3.4" ry="5" fill="#facc15" stroke="#ca8a04" stroke-width="0.8" transform="rotate(24 32.6 33.6)"/>`
+    },
+    hamster: {
+      c: ['#fef3c7', '#fcd34d', '#d97706', '#b45309'],
+      belly: 'rgba(255,255,255,0.58)',
+      ear: `<circle cx="13" cy="10.8" r="4.3" fill="#d97706" stroke="#b45309" stroke-width="0.9"/>
+            <circle cx="35" cy="10.8" r="4.3" fill="#d97706" stroke="#b45309" stroke-width="0.9"/>
+            <circle cx="13" cy="10.8" r="2.4" fill="#fcd34d"/>
+            <circle cx="35" cy="10.8" r="2.4" fill="#fcd34d"/>`,
+      tail: `<circle cx="35.4" cy="38.2" r="2.6" fill="#d97706"/>`,
+      face: `<ellipse cx="13.8" cy="25.6" rx="4.2" ry="3.6" fill="#fde68a" opacity="0.85"/>
+             <ellipse cx="34.2" cy="25.6" rx="4.2" ry="3.6" fill="#fde68a" opacity="0.85"/>
+             <circle cx="24" cy="23.6" r="1.8" fill="#f472b6"/>
+             <path d="M24 25.2 q-2 2.2 -4 1.4 M24 25.2 q2 2.2 4 1.4" stroke="#b45309" stroke-width="1" fill="none" stroke-linecap="round"/>
+             <path d="M21.8 28.4 Q24 30 26.2 28.4" stroke="#b45309" stroke-width="1" fill="none" stroke-linecap="round"/>`
+    }
+  };
+
+  const p = P[petKey] || P.cat;
+  const limb = p.limbColor || p.c[1];
+  const hand = p.limbColor || p.c[1];
+
+  return `<svg viewBox="0 0 48 48" width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg" class="pet-svg" aria-hidden="true">
+  <defs>
+    <radialGradient id="${pid}" cx="38%" cy="24%" r="76%">
+      <stop offset="0%" stop-color="${p.c[0]}"/>
+      <stop offset="48%" stop-color="${p.c[1]}"/>
+      <stop offset="100%" stop-color="${p.c[2]}"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="24" cy="45" rx="11.5" ry="2.3" fill="rgba(0,0,0,0.22)"/>
+  ${p.tail}
+  <ellipse cx="18.4" cy="41.6" rx="4.1" ry="2.9" fill="${limb}" stroke="${p.c[3]}" stroke-width="0.9"/>
+  <ellipse cx="29.6" cy="41.6" rx="4.1" ry="2.9" fill="${limb}" stroke="${p.c[3]}" stroke-width="0.9"/>
+  <ellipse cx="24" cy="34" rx="10.9" ry="9.1" fill="url(#${pid})" stroke="${p.c[3]}" stroke-width="1.1"/>
+  <ellipse cx="24" cy="35.6" rx="6.9" ry="5.7" fill="${p.belly}"/>
+  ${p.bodyDeco || ''}
+  <ellipse cx="13.4" cy="33.4" rx="3.2" ry="2.6" fill="${hand}" stroke="${p.c[3]}" stroke-width="0.9"/>
+  <ellipse cx="34.6" cy="33.4" rx="3.2" ry="2.6" fill="${hand}" stroke="${p.c[3]}" stroke-width="0.9"/>
+  ${p.ear}
+  <ellipse cx="24" cy="20" rx="13" ry="12" fill="url(#${pid})" stroke="${p.c[3]}" stroke-width="1.1"/>
+  ${p.face}
+  <ellipse cx="13.3" cy="23.6" rx="2.8" ry="1.85" fill="#ff8b98" opacity="0.52"/>
+  <ellipse cx="34.7" cy="23.6" rx="2.8" ry="1.85" fill="#ff8b98" opacity="0.52"/>
+  <ellipse cx="18.5" cy="18.3" rx="4.3" ry="4.9" fill="#ffffff"/>
+  <ellipse cx="18.5" cy="18.7" rx="3.2" ry="3.8" fill="#2b1a10"/>
+  <circle cx="19.9" cy="16.6" r="1.5" fill="#ffffff"/>
+  <circle cx="17.3" cy="20.3" r="0.8" fill="rgba(255,255,255,0.65)"/>
+  <ellipse cx="29.5" cy="18.3" rx="4.3" ry="4.9" fill="#ffffff"/>
+  <ellipse cx="29.5" cy="18.7" rx="3.2" ry="3.8" fill="#2b1a10"/>
+  <circle cx="30.9" cy="16.6" r="1.5" fill="#ffffff"/>
+  <circle cx="28.3" cy="20.3" r="0.8" fill="rgba(255,255,255,0.65)"/>
+</svg>`;
 }
 
