@@ -75,6 +75,11 @@ const DINO_DATA = {
     { id: 'item_crimson_drone_skin', title: '🛰️ 绯红 · 浮游刃矩阵', desc: '未来纪元机甲皮肤：绯红炽焰与黑曜合金战甲，环绕6枚悬浮激光脉冲浮游刃', cost: 120, category: 'dino', subCategory: 'skin', skinSeries: 'mecha', tierBadge: '🚀 超维·至尊', icon: '🛰️', stock: 99, durationDays: 0 },
     { id: 'item_titan_katana_skin',  title: '⚔️ 白金 · 镜面合金战刃', desc: '未来纪元机甲皮肤：极光白金与镜面黄金战甲，装配多段机械折叠战刃翼与能量护胸', cost: 120, category: 'dino', subCategory: 'skin', skinSeries: 'mecha', tierBadge: '🚀 超维·至尊', icon: '⚔️', stock: 99, durationDays: 0 },
 
+    // 🌸 第五档：花语仙踪系列 (110分 · 传说级 · 三款差异化花瓣翼)
+    { id: 'item_sakura_skin',   title: '🌸 落樱幻灵皮肤', desc: '基因重构为樱粉花瓣灵龙，展开缺口樱瓣花翼，樱花环与飘落樱花环绕', cost: 110, category: 'dino', subCategory: 'skin', skinSeries: 'flower', tierBadge: '🌸 花语·传说', icon: '🌸', stock: 99, durationDays: 0 },
+    { id: 'item_rose_skin',     title: '🌹 荆棘玫瑰皮肤', desc: '基因重构为绯红玫瑰战龙，展开层叠玫瑰花瓣翼，玫瑰花冠与金边花瓣', cost: 110, category: 'dino', subCategory: 'skin', skinSeries: 'flower', tierBadge: '🌹 花语·传说', icon: '🌹', stock: 99, durationDays: 0 },
+    { id: 'item_wisteria_skin', title: '💜 紫藤花语皮肤', desc: '基因重构为紫霞蝶翼灵龙，展开蝴蝶形紫藤花翼，紫藤花环与垂挂花穗', cost: 110, category: 'dino', subCategory: 'skin', skinSeries: 'flower', tierBadge: '💜 花语·传说', icon: '💜', stock: 99, durationDays: 0 },
+
     // 👑 3. 头饰与炫酷装扮区 (Headwear & Accessories)
     { id: 'item_crown',     title: '👑 超炫流光金冠框',     desc: '解锁并穿戴会闪烁流光粒子与炫酷光晕的金冠框',         cost: 50,  category: 'dino', subCategory: 'accessory', icon: '✨', stock: 99, durationDays: 0 },
     { id: 'item_sunglasses',title: '🕶️ 酷炫ThugLife墨镜',  desc: '给恐龙戴上一副黑超墨镜，瞬间化身班级小霸王',         cost: 50,  category: 'dino', subCategory: 'accessory', icon: '🕶️', stock: 99, durationDays: 0 },
@@ -193,6 +198,9 @@ function generateDinoSVG(speciesKey, stageKey, equipped = {}) {
     else if (equipped.frost_skin) activeSkin = 'frost';
     else if (equipped.lava_skin) activeSkin = 'lava';
     else if (equipped.chroma_gold) activeSkin = 'gold';
+    else if (equipped.sakura_skin) activeSkin = 'sakura';
+    else if (equipped.rose_skin) activeSkin = 'rose';
+    else if (equipped.wisteria_skin) activeSkin = 'wisteria';
 
     const isMechaZero = activeSkin === 'mecha_zero';
     const isCrimsonDrone = activeSkin === 'crimson_drone';
@@ -207,15 +215,67 @@ function generateDinoSVG(speciesKey, stageKey, equipped = {}) {
     const isFrost = activeSkin === 'frost';
     const isLava = activeSkin === 'lava';
     const isGold = activeSkin === 'gold';
+    const isSakura = activeSkin === 'sakura';
+    const isRose = activeSkin === 'rose';
+    const isWisteria = activeSkin === 'wisteria';
+    const isFlowerSkin = isSakura || isRose || isWisteria;
     const isCelestial = isAngel || isRainbow || isFallen || isChaos || isMecha;
-    const hasSkinWings = isCelestial || isLava || isFrost || isUnicorn || isGold || isFrostFire;
+    const hasSkinWings = isCelestial || isLava || isFrost || isUnicorn || isGold || isFrostFire || isFlowerSkin;
 
-    const c1 = isMechaZero ? '#f8fafc' : (isCrimsonDrone ? '#fb7185' : (isTitanKatana ? '#fef9c3' : (isChaos ? '#ffffff' : (isRainbow ? '#fdf4ff' : (isFallen ? '#18181b' : (isFrostFire ? '#ff4757' : (isUnicorn ? '#ffffff' : (isAngel ? '#e2e8f0' : (isFrost ? '#38bdf8' : (isLava ? '#ea580c' : (isGold ? '#fec84d' : spec.color)))))))))));
-    const c2 = isMechaZero ? '#0f172a' : (isCrimsonDrone ? '#18181b' : (isTitanKatana ? '#ca8a04' : (isChaos ? '#18181b' : (isRainbow ? '#818cf8' : (isFallen ? '#7c3aed' : (isFrostFire ? '#00d2ff' : (isUnicorn ? '#f5d0fe' : (isAngel ? '#94a3b8' : (isFrost ? '#0284c7' : (isLava ? '#b91c1c' : (isGold ? '#e69500' : spec.secondaryColor)))))))))));
-    const cA = isMechaZero ? '#00f5ff' : (isCrimsonDrone ? '#ef4444' : (isTitanKatana ? '#ffd700' : (isChaos ? '#fbbf24' : (isRainbow ? '#f472b6' : (isFallen ? '#c084fc' : (isFrostFire ? '#fbbf24' : (isUnicorn ? '#f472b6' : (isAngel ? '#f59e0b' : (isFrost ? '#e0f2fe' : (isLava ? '#fbbf24' : (isGold ? '#fffbeb' : spec.accent)))))))))));
+    const c1 = isMechaZero ? '#f8fafc' : (isCrimsonDrone ? '#fb7185' : (isTitanKatana ? '#fef9c3' : (isChaos ? '#ffffff' : (isRainbow ? '#fdf4ff' : (isFallen ? '#18181b' : (isFrostFire ? '#ff4757' : (isUnicorn ? '#ffffff' : (isAngel ? '#e2e8f0' : (isFrost ? '#38bdf8' : (isLava ? '#ea580c' : (isGold ? '#fec84d' : (isSakura ? '#f9a8d4' : (isRose ? '#fb7185' : (isWisteria ? '#c4b5fd' : spec.color))))))))))))));
+    const c2 = isMechaZero ? '#0f172a' : (isCrimsonDrone ? '#18181b' : (isTitanKatana ? '#ca8a04' : (isChaos ? '#18181b' : (isRainbow ? '#818cf8' : (isFallen ? '#7c3aed' : (isFrostFire ? '#00d2ff' : (isUnicorn ? '#f5d0fe' : (isAngel ? '#94a3b8' : (isFrost ? '#0284c7' : (isLava ? '#b91c1c' : (isGold ? '#e69500' : (isSakura ? '#f472b6' : (isRose ? '#be123c' : (isWisteria ? '#7c3aed' : spec.secondaryColor))))))))))))));
+    const cA = isMechaZero ? '#00f5ff' : (isCrimsonDrone ? '#ef4444' : (isTitanKatana ? '#ffd700' : (isChaos ? '#fbbf24' : (isRainbow ? '#f472b6' : (isFallen ? '#c084fc' : (isFrostFire ? '#fbbf24' : (isUnicorn ? '#f472b6' : (isAngel ? '#f59e0b' : (isFrost ? '#e0f2fe' : (isLava ? '#fbbf24' : (isGold ? '#fffbeb' : (isSakura ? '#fde047' : (isRose ? '#fde047' : (isWisteria ? '#f5d0fe' : spec.accent))))))))))))));
     const id = `d${speciesKey}${stageKey}${Math.floor(Math.random()*9999)}`;
 
+
+    const _wrap = (cls, sp, crownHtml) => {
+      const pos = [[6, 34, 0], [80, 38, 0.6], [12, 72, 1.2], [78, 70, 1.8], [16, 54, 2.3], [72, 58, 0.4]];
+      const spans = pos.map(p => `<span class="fl-spark" style="left:${p[0]}%; top:${p[1]}%; animation-delay:${p[2]}s;">${sp}</span>`).join('');
+      return `<div class="${cls} fl-aura">${spans}</div><div class="fl-crown">${crownHtml}</div>`;
+    };
+    const _crown = (type) => {
+      if (type === 'sakura') {
+        let f = '';
+        for (let i = 0; i < 5; i++) {
+          const a = i * 72, rad = a * Math.PI / 180;
+          const cx = 50 + Math.cos(rad) * 26, cy = 12 + Math.sin(rad) * 5.5;
+          f += `<g transform="translate(${cx},${cy}) scale(0.62)">
+            <circle cx="0" cy="-5" r="4.6" fill="#fbcfe8" stroke="#f472b6" stroke-width="0.8"/>
+            <circle cx="5" cy="-1" r="4.6" fill="#fbcfe8" stroke="#f472b6" stroke-width="0.8"/>
+            <circle cx="3" cy="5" r="4.6" fill="#fbcfe8" stroke="#f472b6" stroke-width="0.8"/>
+            <circle cx="-3" cy="5" r="4.6" fill="#fbcfe8" stroke="#f472b6" stroke-width="0.8"/>
+            <circle cx="-5" cy="-1" r="4.6" fill="#fbcfe8" stroke="#f472b6" stroke-width="0.8"/>
+            <circle cx="0" cy="0" r="2.2" fill="#fde047"/>
+          </g>`;
+        }
+        return `<svg viewBox="0 0 100 24" width="100%" height="100%"><path d="M22,16 Q50,4 78,16" stroke="#65a30d" stroke-width="2" fill="none"/>${f}</svg>`;
+      }
+      if (type === 'rose') {
+        let f = '';
+        [24, 38, 52, 66].forEach((x, i) => {
+          const y = i % 2 ? 14 : 10;
+          f += `<g transform="translate(${x},${y})">
+            <circle cx="0" cy="0" r="7" fill="#e11d48" stroke="#fde047" stroke-width="0.9"/>
+            <circle cx="0" cy="0" r="4.5" fill="#be123c"/><circle cx="0" cy="0" r="2" fill="#fb7185"/>
+          </g>`;
+        });
+        return `<svg viewBox="0 0 100 26" width="100%" height="100%"><path d="M18,18 Q50,6 82,18" stroke="#15803d" stroke-width="2.2" fill="none"/>${f}</svg>`;
+      }
+      let f = '';
+      [26, 40, 54, 68].forEach((x, i) => {
+        const y = i % 2 ? 13 : 10;
+        f += `<g transform="translate(${x},${y})">
+          <circle cx="0" cy="-4" r="3.6" fill="#c4b5fd"/><circle cx="-3.5" cy="0" r="3.4" fill="#a78bfa"/>
+          <circle cx="3.5" cy="0" r="3.4" fill="#a78bfa"/><circle cx="0" cy="4" r="3.4" fill="#8b5cf6"/>
+        </g>`;
+      });
+      return `<svg viewBox="0 0 100 26" width="100%" height="100%"><path d="M20,16 Q50,5 80,16" stroke="#65a30d" stroke-width="2" fill="none"/>${f}</svg>`;
+    };
+
     let effectsHtml = '';
+    if (isSakura) effectsHtml += _wrap('sakura-skin-aura', '🌸', _crown('sakura'));
+    if (isRose) effectsHtml += _wrap('rose-skin-aura', '🌹', _crown('rose'));
+    if (isWisteria) effectsHtml += _wrap('wisteria-skin-aura', '✨', _crown('wisteria'));
     if (isMechaZero) {
       effectsHtml += `
         <div class="mecha-zero-skin-aura">
@@ -783,12 +843,124 @@ function generateDinoSVG(speciesKey, stageKey, equipped = {}) {
       if (isAngel) return { cfg: 'angel', sx: 1, sy: 1 };
       if (isLava) return { cfg: 'lava', sx: 1, sy: 1 };
       if (isFrost) return { cfg: 'frost', sx: 1, sy: 1 };
+      if (isSakura) return { cfg: 'sakura', sx: 1, sy: 1 };
+      if (isRose) return { cfg: 'rose', sx: 1, sy: 1 };
+      if (isWisteria) return { cfg: 'wisteria', sx: 1, sy: 1 };
       if (isUnicorn) return { cfg: 'unicorn', sx: 1, sy: 1 };
       if (isGold) return { cfg: 'gold', sx: 1, sy: 1 };
       return { cfg: 'species', sx: 1, sy: 1 };
     };
 
     const renderWingFeathers = (cfg, idSuffix) => {
+      if (cfg === 'sakura') {
+        // 樱花瓣：顶端带 V 形缺口（樱花最标志的特征）
+        const petal = (rot, scale, idg) => `
+          <g transform="rotate(${rot}) scale(${scale})">
+            <path d="M0,0 C-15,-8 -23,-30 -14,-44 C-8,-52 -3,-48 0,-43 C3,-48 8,-52 14,-44 C23,-30 15,-8 0,0 Z"
+              fill="url(#${idg})" stroke="#ec4899" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M0,-6 L0,-34" stroke="#fce7f3" stroke-width="1.3" opacity="0.8" stroke-linecap="round"/>
+          </g>`;
+        return `
+          <defs>
+            <radialGradient id="sk${idSuffix}" cx="50%" cy="90%" r="80%">
+              <stop offset="0%" stop-color="#fde4f0"/>
+              <stop offset="50%" stop-color="#f9a8d4"/>
+              <stop offset="100%" stop-color="#f472b6"/>
+            </radialGradient>
+          </defs>
+          <g>
+            ${petal(-62, 1.0, 'sk' + idSuffix)}
+            ${petal(-34, 1.14, 'sk' + idSuffix)}
+            ${petal(-8, 1.2, 'sk' + idSuffix)}
+            ${petal(16, 1.12, 'sk' + idSuffix)}
+            ${petal(38, 0.98, 'sk' + idSuffix)}
+          </g>
+          <g fill="#fde047" stroke="#f59e0b" stroke-width="0.5">
+            <circle cx="-22" cy="-22" r="2.4"/><circle cx="-28" cy="-16" r="2"/><circle cx="-15" cy="-28" r="2"/><circle cx="-30" cy="-28" r="1.7"/>
+          </g>
+        `;
+      }
+
+      if (cfg === 'rose') {
+        // 玫瑰：层叠杯状瓣（外瓣翻卷 + 中瓣包裹 + 卷心），多环堆叠出立体感
+        const cup = (rot, rx, ry, fill, stroke) => `
+          <g transform="rotate(${rot})">
+            <path d="M0,0 C-${rx},-4 -${rx * 1.2},-${ry * 0.7} -${rx * 0.4},-${ry} C0,-${ry * 1.12} ${rx * 0.4},-${ry} ${rx * 0.4},-${ry} L${rx * 0.9},-${ry * 0.85} C${rx * 1.2},-${ry * 0.4} ${rx * 0.6},-4 0,0 Z"
+              fill="${fill}" stroke="${stroke}" stroke-width="1.3" stroke-linejoin="round"/>
+          </g>`;
+        return `
+          <defs>
+            <linearGradient id="rsA${idSuffix}" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#881337"/>
+              <stop offset="60%" stop-color="#e11d48"/>
+              <stop offset="100%" stop-color="#fb7185"/>
+            </linearGradient>
+            <linearGradient id="rsB${idSuffix}" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#be123c"/>
+              <stop offset="100%" stop-color="#fda4af"/>
+            </linearGradient>
+          </defs>
+          <g transform="translate(-6,-4)">
+            ${cup(-64, 18, 44, 'url(#rsA' + idSuffix + ')', '#fbbf24')}
+            ${cup(-36, 20, 50, 'url(#rsA' + idSuffix + ')', '#fbbf24')}
+            ${cup(-10, 20, 52, 'url(#rsA' + idSuffix + ')', '#fbbf24')}
+            ${cup(16, 18, 44, 'url(#rsA' + idSuffix + ')', '#fbbf24')}
+            ${cup(-52, 14, 30, 'url(#rsB' + idSuffix + ')', '#fbbf24')}
+            ${cup(-24, 15, 34, 'url(#rsB' + idSuffix + ')', '#fbbf24')}
+            ${cup(2, 14, 32, 'url(#rsB' + idSuffix + ')', '#fbbf24')}
+          </g>
+          <g transform="translate(-22,-17)">
+            ${cup(-40, 8, 17, '#e11d48', '#fbbf24')}
+            ${cup(-8, 8.5, 19, '#e11d48', '#fbbf24')}
+            ${cup(24, 8, 17, '#e11d48', '#fbbf24')}
+            <path d="M-6,-5 A6,6 0 1,1 5,5 A4,4 0 1,0 -4,-2" fill="none" stroke="#fde047" stroke-width="1.3" stroke-linecap="round"/>
+          </g>
+        `;
+      }
+
+      if (cfg === 'wisteria') {
+        // 紫藤蝶翼：蝴蝶翅形（前翅大 + 后翅圆）呼应紫藤的蝶形花，外缘垂一小串紫藤花点缀
+        const tiny = (x, y, s) => `
+          <g transform="translate(${x},${y}) scale(${s})" fill="#f3e8ff" stroke="#a855f7" stroke-width="0.5">
+            <ellipse cx="-2.6" cy="0" rx="2.8" ry="1.9" transform="rotate(-26 -2.6 0)"/>
+            <ellipse cx="2.6" cy="0" rx="2.8" ry="1.9" transform="rotate(26 2.6 0)"/>
+            <circle cx="0" cy="0.3" r="0.7" fill="#fde047" stroke="none"/>
+          </g>`;
+        return `
+          <defs>
+            <radialGradient id="wib1${idSuffix}" cx="75%" cy="85%" r="85%">
+              <stop offset="0%" stop-color="#a78bfa"/>
+              <stop offset="55%" stop-color="#c4b5fd"/>
+              <stop offset="100%" stop-color="#ede9fe"/>
+            </radialGradient>
+            <radialGradient id="wib2${idSuffix}" cx="80%" cy="20%" r="90%">
+              <stop offset="0%" stop-color="#8b5cf6"/>
+              <stop offset="100%" stop-color="#ddd6fe"/>
+            </radialGradient>
+          </defs>
+          <!-- 后翅（嵌在前翅下方，圆润扇形） -->
+          <path d="M-2,2 C-16,-4 -34,-4 -44,3 C-52,9 -48,20 -34,21 C-20,22 -8,14 -2,7 Z"
+            fill="url(#wib2${idSuffix})" stroke="#6d28d9" stroke-width="1.3"/>
+          <circle cx="-28" cy="10" r="4.6" fill="#f5d0fe" opacity="0.9"/>
+          <circle cx="-28" cy="10" r="2" fill="#ffffff"/>
+          <!-- 后翅下缘垂挂的小花串 -->
+          ${tiny(-36, 20, 0.95)}
+          ${tiny(-33, 27, 0.85)}
+          ${tiny(-30, 33, 0.72)}
+          <!-- 前翅（宽圆三角形，基部窄、外缘宽圆，盖住后翅根部） -->
+          <path d="M0,0 C-6,-28 -24,-52 -50,-56 C-66,-58 -76,-48 -70,-35 C-64,-22 -44,-12 -24,-6 C-12,-3 -5,-1 0,0 Z"
+            fill="url(#wib1${idSuffix})" stroke="#6d28d9" stroke-width="1.3" stroke-linejoin="round"/>
+          <path d="M-6,-30 Q-34,-48 -58,-49" stroke="#ede9fe" stroke-width="1.6" opacity="0.65" fill="none" stroke-linecap="round"/>
+          <path d="M-4,-2 Q-26,-22 -52,-36 M-5,0 Q-26,-12 -48,-20" stroke="#a78bfa" stroke-width="1" opacity="0.5" fill="none" stroke-linecap="round"/>
+          <g fill="#f5d0fe" opacity="0.95">
+            <circle cx="-34" cy="-33" r="6.5"/><circle cx="-50" cy="-41" r="4.8"/><circle cx="-20" cy="-20" r="4.4"/>
+          </g>
+          <g fill="#ffffff">
+            <circle cx="-34" cy="-33" r="2.8"/><circle cx="-50" cy="-41" r="2.1"/><circle cx="-20" cy="-20" r="1.9"/>
+          </g>
+        `;
+      }
+
       if (cfg === 'mecha_zero') {
         return `
           <defs>
@@ -1110,7 +1282,7 @@ function generateDinoSVG(speciesKey, stageKey, equipped = {}) {
     const rightWing = getWingConfig(false);
 
     return `
-    <g class="dino-angel-wings ${isRainbow ? 'dino-rainbow-wings' : (isFallen ? 'dino-fallen-wings' : (isChaos ? 'dino-chaos-wings' : (isMechaZero ? 'dino-mecha-zero-wings wing-glow' : (isCrimsonDrone ? 'dino-crimson-drone-wings' : (isTitanKatana ? 'dino-titan-katana-wings' : (isLava ? 'dino-lava-wings' : (isFrost ? 'dino-frost-wings' : (isGold ? 'dino-gold-wings' : (isUnicorn ? 'dino-unicorn-wings' : (isAngel ? 'dino-angel-seraph-wings' : ''))))))))))}">
+    <g class="dino-angel-wings ${isSakura ? 'dino-sakura-wings' : isRose ? 'dino-rose-wings' : isWisteria ? 'dino-wisteria-wings' : ''} ${isRainbow ? 'dino-rainbow-wings' : (isFallen ? 'dino-fallen-wings' : (isChaos ? 'dino-chaos-wings' : (isMechaZero ? 'dino-mecha-zero-wings wing-glow' : (isCrimsonDrone ? 'dino-crimson-drone-wings' : (isTitanKatana ? 'dino-titan-katana-wings' : (isLava ? 'dino-lava-wings' : (isFrost ? 'dino-frost-wings' : (isGold ? 'dino-gold-wings' : (isUnicorn ? 'dino-unicorn-wings' : (isAngel ? 'dino-angel-seraph-wings' : ''))))))))))}">
       <!-- Left Wing -->
       <g transform="translate(${leftX}, ${y}) scale(${leftWing.sx * scale}, ${leftWing.sy * scale})">
         <g class="${isCrimsonDrone ? 'drone-anim' : 'angel-wing-anim-left'}" style="transform-origin: 0px 0px;">
@@ -1483,12 +1655,12 @@ function generateDinoSVG(speciesKey, stageKey, equipped = {}) {
   <!-- Symmetrical Peeking Eyes -->
   <g class="dino-part-eye">
     <ellipse cx="38" cy="48" rx="4.5" ry="5" fill="white" stroke="${isMechaZero ? '#0369a1' : (isCrimsonDrone ? '#881337' : (isTitanKatana ? '#ffd700' : 'none'))}" stroke-width="${isMecha ? '1' : '0'}"/>
-    <ellipse cx="38" cy="48" rx="3.2" ry="3.6" fill="${isMecha ? `url(#mIris${id})` : (isFrostFire ? '#ff3d00' : (isChaos ? '#f59e0b' : (isRainbow ? '#f472b6' : (isFallen ? '#9333ea' : (isUnicorn ? '#a855f7' : (isLava ? '#f59e0b' : (isFrost ? '#00f5ff' : '#1a1a2e')))))))}"/>
+    <ellipse cx="38" cy="48" rx="3.2" ry="3.6" fill="${isSakura ? '#ec4899' : isRose ? '#e11d48' : isWisteria ? '#9333ea' : isMecha ? `url(#mIris${id})` : (isFrostFire ? '#ff3d00' : (isChaos ? '#f59e0b' : (isRainbow ? '#f472b6' : (isFallen ? '#9333ea' : (isUnicorn ? '#a855f7' : (isLava ? '#f59e0b' : (isFrost ? '#00f5ff' : '#1a1a2e')))))))}"/>
     ${isMecha ? `<ellipse cx="38" cy="48" rx="1.4" ry="1.6" fill="${isMechaZero ? '#00f5ff' : (isTitanKatana ? '#ffd700' : '#18181b')}" opacity="0.85"/>` : ''}
     <circle cx="39.2" cy="46.8" r="1" fill="white"/>
 
     <ellipse cx="62" cy="48" rx="4.5" ry="5" fill="white" stroke="${isMechaZero ? '#0369a1' : (isCrimsonDrone ? '#881337' : (isTitanKatana ? '#ffd700' : 'none'))}" stroke-width="${isMecha ? '1' : '0'}"/>
-    <ellipse cx="62" cy="48" rx="3.2" ry="3.6" fill="${isMecha ? `url(#mIris${id})` : (isFrostFire ? '#00d2ff' : (isChaos ? '#9333ea' : (isRainbow ? '#38bdf8' : (isFallen ? '#9333ea' : (isUnicorn ? '#38bdf8' : (isLava ? '#f59e0b' : (isFrost ? '#00f5ff' : '#1a1a2e')))))))}"/>
+    <ellipse cx="62" cy="48" rx="3.2" ry="3.6" fill="${isSakura ? '#ec4899' : isRose ? '#e11d48' : isWisteria ? '#9333ea' : isMecha ? `url(#mIris${id})` : (isFrostFire ? '#00d2ff' : (isChaos ? '#9333ea' : (isRainbow ? '#38bdf8' : (isFallen ? '#9333ea' : (isUnicorn ? '#38bdf8' : (isLava ? '#f59e0b' : (isFrost ? '#00f5ff' : '#1a1a2e')))))))}"/>
     ${isMecha ? `<ellipse cx="62" cy="48" rx="1.4" ry="1.6" fill="${isMechaZero ? '#00f5ff' : (isTitanKatana ? '#ffd700' : '#18181b')}" opacity="0.85"/>` : ''}
     <circle cx="63.2" cy="46.8" r="1" fill="white"/>
   </g>
@@ -1589,14 +1761,14 @@ function generateDinoSVG(speciesKey, stageKey, equipped = {}) {
   <!-- Symmetrical Front Eyes (Heterochromia on FrostFire, Chaos, Rainbow) -->
   <g class="dino-part-eye">
     <ellipse cx="36" cy="38" rx="8" ry="9" fill="white" stroke="${isMechaZero ? '#0369a1' : (isCrimsonDrone ? '#881337' : (isTitanKatana ? '#ffd700' : 'none'))}" stroke-width="${isMecha ? '1.2' : '0'}"/>
-    <ellipse cx="36" cy="38" rx="5.5" ry="6.5" fill="${isMecha ? `url(#mIris${id})` : (isFrostFire ? '#ff4500' : (isChaos ? '#f59e0b' : (isRainbow ? '#f472b6' : (isFallen ? '#9333ea' : (isUnicorn ? '#a855f7' : (isLava ? '#f59e0b' : (isFrost ? '#00f5ff' : '#1a1a2e')))))))}"/>
+    <ellipse cx="36" cy="38" rx="5.5" ry="6.5" fill="${isSakura ? '#ec4899' : isRose ? '#e11d48' : isWisteria ? '#9333ea' : isMecha ? `url(#mIris${id})` : (isFrostFire ? '#ff4500' : (isChaos ? '#f59e0b' : (isRainbow ? '#f472b6' : (isFallen ? '#9333ea' : (isUnicorn ? '#a855f7' : (isLava ? '#f59e0b' : (isFrost ? '#00f5ff' : '#1a1a2e')))))))}"/>
     ${isMecha ? `<ellipse cx="36" cy="38" rx="2.5" ry="2.9" fill="${isMechaZero ? '#00f5ff' : (isTitanKatana ? '#ffd700' : '#18181b')}" opacity="0.85"/>` : ''}
     ${isMechaZero ? `<line x1="36" y1="33" x2="36" y2="43" stroke="#ffffff" stroke-width="1.1"/><line x1="31" y1="38" x2="41" y2="38" stroke="#ffffff" stroke-width="1.1"/>` : ''}
     <circle cx="38" cy="35.5" r="2" fill="white"/>
     <circle cx="34.5" cy="40" r="1" fill="rgba(255,255,255,0.6)"/>
 
     <ellipse cx="64" cy="38" rx="8" ry="9" fill="white" stroke="${isMechaZero ? '#0369a1' : (isCrimsonDrone ? '#881337' : (isTitanKatana ? '#ffd700' : 'none'))}" stroke-width="${isMecha ? '1.2' : '0'}"/>
-    <ellipse cx="64" cy="38" rx="5.5" ry="6.5" fill="${isMecha ? `url(#mIris${id})` : (isFrostFire ? '#00d2ff' : (isChaos ? '#9333ea' : (isRainbow ? '#38bdf8' : (isFallen ? '#9333ea' : (isUnicorn ? '#38bdf8' : (isLava ? '#f59e0b' : (isFrost ? '#00f5ff' : '#1a1a2e')))))))}"/>
+    <ellipse cx="64" cy="38" rx="5.5" ry="6.5" fill="${isSakura ? '#ec4899' : isRose ? '#e11d48' : isWisteria ? '#9333ea' : isMecha ? `url(#mIris${id})` : (isFrostFire ? '#00d2ff' : (isChaos ? '#9333ea' : (isRainbow ? '#38bdf8' : (isFallen ? '#9333ea' : (isUnicorn ? '#38bdf8' : (isLava ? '#f59e0b' : (isFrost ? '#00f5ff' : '#1a1a2e')))))))}"/>
     ${isMecha ? `<ellipse cx="64" cy="38" rx="2.5" ry="2.9" fill="${isMechaZero ? '#00f5ff' : (isTitanKatana ? '#ffd700' : '#18181b')}" opacity="0.85"/>` : ''}
     ${isMechaZero ? `<line x1="64" y1="33" x2="64" y2="43" stroke="#ffffff" stroke-width="1.1"/><line x1="59" y1="38" x2="69" y2="38" stroke="#ffffff" stroke-width="1.1"/>` : ''}
     <circle cx="66" cy="35.5" r="2" fill="white"/>
@@ -1756,14 +1928,14 @@ function generateDinoSVG(speciesKey, stageKey, equipped = {}) {
   <!-- Eyes Front -->
   <g class="dino-part-eye">
     <ellipse cx="41" cy="34" rx="9.5" ry="10" fill="white" stroke="${isMechaZero ? '#0369a1' : (isCrimsonDrone ? '#881337' : (isTitanKatana ? '#ffd700' : 'none'))}" stroke-width="${isMecha ? '1.2' : '0'}"/>
-    <ellipse cx="41" cy="34" rx="7" ry="7.5" fill="${isMecha ? `url(#mIris${id})` : (isFrostFire ? '#ff4500' : (isChaos ? '#f59e0b' : (isRainbow ? '#f472b6' : (isFallen ? '#9333ea' : (isUnicorn ? '#a855f7' : (isLava ? '#f59e0b' : (isFrost ? '#00f5ff' : '#1a1a2e')))))))}"/>
+    <ellipse cx="41" cy="34" rx="7" ry="7.5" fill="${isSakura ? '#ec4899' : isRose ? '#e11d48' : isWisteria ? '#9333ea' : isMecha ? `url(#mIris${id})` : (isFrostFire ? '#ff4500' : (isChaos ? '#f59e0b' : (isRainbow ? '#f472b6' : (isFallen ? '#9333ea' : (isUnicorn ? '#a855f7' : (isLava ? '#f59e0b' : (isFrost ? '#00f5ff' : '#1a1a2e')))))))}"/>
     ${isMecha ? `<ellipse cx="41" cy="34" rx="3.1" ry="3.4" fill="${isMechaZero ? '#00f5ff' : (isTitanKatana ? '#ffd700' : '#18181b')}" opacity="0.85"/>` : ''}
     ${isMechaZero ? `<line x1="41" y1="28" x2="41" y2="40" stroke="#ffffff" stroke-width="1.1"/><line x1="35" y1="34" x2="47" y2="34" stroke="#ffffff" stroke-width="1.1"/>` : ''}
     <circle cx="43.5" cy="31.5" r="2.2" fill="white"/>
     <circle cx="39.5" cy="36" r="1.1" fill="rgba(255,255,255,0.6)"/>
 
     <ellipse cx="69" cy="34" rx="9.5" ry="10" fill="white" stroke="${isMechaZero ? '#0369a1' : (isCrimsonDrone ? '#881337' : (isTitanKatana ? '#ffd700' : 'none'))}" stroke-width="${isMecha ? '1.2' : '0'}"/>
-    <ellipse cx="69" cy="34" rx="7" ry="7.5" fill="${isMecha ? `url(#mIris${id})` : (isFrostFire ? '#00d2ff' : (isChaos ? '#9333ea' : (isRainbow ? '#38bdf8' : (isFallen ? '#9333ea' : (isUnicorn ? '#38bdf8' : (isLava ? '#f59e0b' : (isFrost ? '#00f5ff' : '#1a1a2e')))))))}"/>
+    <ellipse cx="69" cy="34" rx="7" ry="7.5" fill="${isSakura ? '#ec4899' : isRose ? '#e11d48' : isWisteria ? '#9333ea' : isMecha ? `url(#mIris${id})` : (isFrostFire ? '#00d2ff' : (isChaos ? '#9333ea' : (isRainbow ? '#38bdf8' : (isFallen ? '#9333ea' : (isUnicorn ? '#38bdf8' : (isLava ? '#f59e0b' : (isFrost ? '#00f5ff' : '#1a1a2e')))))))}"/>
     ${isMecha ? `<ellipse cx="69" cy="34" rx="3.1" ry="3.4" fill="${isMechaZero ? '#00f5ff' : (isTitanKatana ? '#ffd700' : '#18181b')}" opacity="0.85"/>` : ''}
     ${isMechaZero ? `<line x1="69" y1="28" x2="69" y2="40" stroke="#ffffff" stroke-width="1.1"/><line x1="63" y1="34" x2="75" y2="34" stroke="#ffffff" stroke-width="1.1"/>` : ''}
     <circle cx="71.5" cy="31.5" r="2.2" fill="white"/>
@@ -1914,14 +2086,14 @@ function generateDinoSVG(speciesKey, stageKey, equipped = {}) {
   <!-- Symmetrical Eyes (Heterochromia on FrostFire, Chaos, Rainbow, Unicorn) -->
   <g class="dino-part-eye">
     <ellipse cx="44" cy="32" rx="9" ry="10" fill="white" stroke="${isMechaZero ? '#0369a1' : (isCrimsonDrone ? '#881337' : (isTitanKatana ? '#ffd700' : 'none'))}" stroke-width="${isMecha ? '1.3' : '0'}"/>
-    <ellipse cx="44" cy="32" rx="6.5" ry="7" fill="${isMecha ? `url(#mIris${id})` : (isFrostFire ? '#ff4500' : (isChaos ? '#f59e0b' : (isRainbow ? '#f472b6' : (isFallen ? '#9333ea' : (isUnicorn ? '#a855f7' : (isLava ? '#f59e0b' : (isFrost ? '#00f5ff' : '#1a1a2e')))))))}"/>
+    <ellipse cx="44" cy="32" rx="6.5" ry="7" fill="${isSakura ? '#ec4899' : isRose ? '#e11d48' : isWisteria ? '#9333ea' : isMecha ? `url(#mIris${id})` : (isFrostFire ? '#ff4500' : (isChaos ? '#f59e0b' : (isRainbow ? '#f472b6' : (isFallen ? '#9333ea' : (isUnicorn ? '#a855f7' : (isLava ? '#f59e0b' : (isFrost ? '#00f5ff' : '#1a1a2e')))))))}"/>
     ${isMecha ? `<ellipse cx="44" cy="32" rx="2.9" ry="3.1" fill="${isMechaZero ? '#00f5ff' : (isTitanKatana ? '#ffd700' : '#18181b')}" opacity="0.85"/>` : ''}
     ${isMechaZero ? `<line x1="44" y1="27" x2="44" y2="37" stroke="#ffffff" stroke-width="1.1"/><line x1="39" y1="32" x2="49" y2="32" stroke="#ffffff" stroke-width="1.1"/>` : ''}
     <circle cx="46" cy="29.5" r="2" fill="white"/>
     <circle cx="42.5" cy="34" r="1" fill="rgba(255,255,255,0.65)"/>
 
     <ellipse cx="76" cy="32" rx="9" ry="10" fill="white" stroke="${isMechaZero ? '#0369a1' : (isCrimsonDrone ? '#881337' : (isTitanKatana ? '#ffd700' : 'none'))}" stroke-width="${isMecha ? '1.3' : '0'}"/>
-    <ellipse cx="76" cy="32" rx="6.5" ry="7" fill="${isMecha ? `url(#mIris${id})` : (isFrostFire ? '#00d2ff' : (isChaos ? '#9333ea' : (isRainbow ? '#38bdf8' : (isFallen ? '#9333ea' : (isUnicorn ? '#38bdf8' : (isLava ? '#f59e0b' : (isFrost ? '#00f5ff' : '#1a1a2e')))))))}"/>
+    <ellipse cx="76" cy="32" rx="6.5" ry="7" fill="${isSakura ? '#ec4899' : isRose ? '#e11d48' : isWisteria ? '#9333ea' : isMecha ? `url(#mIris${id})` : (isFrostFire ? '#00d2ff' : (isChaos ? '#9333ea' : (isRainbow ? '#38bdf8' : (isFallen ? '#9333ea' : (isUnicorn ? '#38bdf8' : (isLava ? '#f59e0b' : (isFrost ? '#00f5ff' : '#1a1a2e')))))))}"/>
     ${isMecha ? `<ellipse cx="76" cy="32" rx="2.9" ry="3.1" fill="${isMechaZero ? '#00f5ff' : (isTitanKatana ? '#ffd700' : '#18181b')}" opacity="0.85"/>` : ''}
     ${isMechaZero ? `<line x1="76" y1="27" x2="76" y2="37" stroke="#ffffff" stroke-width="1.1"/><line x1="71" y1="32" x2="81" y2="32" stroke="#ffffff" stroke-width="1.1"/>` : ''}
     <circle cx="78" cy="29.5" r="2" fill="white"/>
@@ -2103,14 +2275,14 @@ function generateDinoSVG(speciesKey, stageKey, equipped = {}) {
   <!-- Symmetrical Cute Glossy Eyes (Heterochromia on FrostFire, Chaos, Rainbow, Unicorn) -->
   <g class="dino-part-eye">
     <ellipse cx="48" cy="38" rx="10" ry="11" fill="white" stroke="${isMechaZero ? '#0369a1' : (isCrimsonDrone ? '#881337' : (isTitanKatana ? '#ffd700' : 'none'))}" stroke-width="${isMecha ? '1.3' : '0'}"/>
-    <ellipse cx="48" cy="38" rx="7.5" ry="8" fill="${isMecha ? `url(#mIris${id})` : (isFrostFire ? '#ff4500' : (isChaos ? '#f59e0b' : (isRainbow ? '#f472b6' : (isFallen ? '#9333ea' : (isUnicorn ? '#a855f7' : (isLava ? '#f59e0b' : (isFrost ? '#00f5ff' : '#1a1a2e')))))))}"/>
+    <ellipse cx="48" cy="38" rx="7.5" ry="8" fill="${isSakura ? '#ec4899' : isRose ? '#e11d48' : isWisteria ? '#9333ea' : isMecha ? `url(#mIris${id})` : (isFrostFire ? '#ff4500' : (isChaos ? '#f59e0b' : (isRainbow ? '#f472b6' : (isFallen ? '#9333ea' : (isUnicorn ? '#a855f7' : (isLava ? '#f59e0b' : (isFrost ? '#00f5ff' : '#1a1a2e')))))))}"/>
     ${isMecha ? `<ellipse cx="48" cy="39.2" rx="3.4" ry="3.6" fill="${isMechaZero ? '#00f5ff' : (isTitanKatana ? '#ffd700' : '#18181b')}" opacity="0.85"/>` : ''}
     ${isMechaZero ? `<line x1="48" y1="32" x2="48" y2="44" stroke="#ffffff" stroke-width="1.2" opacity="0.9"/><line x1="42" y1="38" x2="54" y2="38" stroke="#ffffff" stroke-width="1.2" opacity="0.9"/>` : ''}
     <circle cx="50.5" cy="35.5" r="2.2" fill="white"/>
     <circle cx="46.5" cy="40" r="1.1" fill="rgba(255,255,255,0.65)"/>
 
     <ellipse cx="82" cy="38" rx="10" ry="11" fill="white" stroke="${isMechaZero ? '#0369a1' : (isCrimsonDrone ? '#881337' : (isTitanKatana ? '#ffd700' : 'none'))}" stroke-width="${isMecha ? '1.3' : '0'}"/>
-    <ellipse cx="82" cy="38" rx="7.5" ry="8" fill="${isMecha ? `url(#mIris${id})` : (isFrostFire ? '#00d2ff' : (isChaos ? '#9333ea' : (isRainbow ? '#38bdf8' : (isFallen ? '#9333ea' : (isUnicorn ? '#38bdf8' : (isLava ? '#f59e0b' : (isFrost ? '#00f5ff' : '#1a1a2e')))))))}"/>
+    <ellipse cx="82" cy="38" rx="7.5" ry="8" fill="${isSakura ? '#ec4899' : isRose ? '#e11d48' : isWisteria ? '#9333ea' : isMecha ? `url(#mIris${id})` : (isFrostFire ? '#00d2ff' : (isChaos ? '#9333ea' : (isRainbow ? '#38bdf8' : (isFallen ? '#9333ea' : (isUnicorn ? '#38bdf8' : (isLava ? '#f59e0b' : (isFrost ? '#00f5ff' : '#1a1a2e')))))))}"/>
     ${isMecha ? `<ellipse cx="82" cy="39.2" rx="3.4" ry="3.6" fill="${isMechaZero ? '#00f5ff' : (isTitanKatana ? '#ffd700' : '#18181b')}" opacity="0.85"/>` : ''}
     ${isMechaZero ? `<line x1="82" y1="32" x2="82" y2="44" stroke="#ffffff" stroke-width="1.2" opacity="0.9"/><line x1="76" y1="38" x2="88" y2="38" stroke="#ffffff" stroke-width="1.2" opacity="0.9"/>` : ''}
     <circle cx="84.5" cy="35.5" r="2.2" fill="white"/>

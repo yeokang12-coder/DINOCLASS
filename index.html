@@ -11,7 +11,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <link rel="stylesheet" href="css/style.css?v=6.0.9">
+  <link rel="stylesheet" href="css/style.css?v=6.1.0">
 </head>
 <body>
 
@@ -21,7 +21,7 @@
       <img class="brand-logo-img" src="icon.jpg" alt="DinoClass">
       <div class="brand-text">
         <div class="brand-title">DinoClass</div>
-        <span class="brand-tag" title="v6.0.9 · 矢量宠物伙伴（恐龙同款画风 · 1000分领养 · 选定锁定）· GPU极速流畅防闪烁 🚀">v6.0.9 矢量宠物版 🚀</span>
+        <span class="brand-tag" title="v6.1.0 · 花语仙踪系列皮肤（落樱/玫瑰/紫藤）· GPU极速流畅防闪烁 🚀">v6.1.0 花语仙踪版 🚀</span>
       </div>
 
       <!-- 🏫 多班级极速切换器 (Multi-Class Switcher) -->
@@ -1397,6 +1397,18 @@
               <input type="checkbox" id="detail-titan_katana-checkbox" style="accent-color:#ffd700; width:18px; height:18px;">
               ⚔️ 穿戴/脱下 黑金 · 合金可变战刃皮肤
             </label>
+            <label id="wardrobe-sakura" style="display:none; align-items:center; gap:8px; font-weight:700; color:#f472b6; cursor:pointer; background:linear-gradient(90deg, rgba(244,114,182,0.15), rgba(251,207,232,0.2)); border:1px solid rgba(244,114,182,0.4); border-radius:6px; padding:3px 6px;">
+              <input type="checkbox" id="detail-sakura-checkbox" style="accent-color:#f472b6; width:18px; height:18px;">
+              🌸 穿戴/脱下 落樱幻灵皮肤
+            </label>
+            <label id="wardrobe-rose" style="display:none; align-items:center; gap:8px; font-weight:700; color:#fb7185; cursor:pointer; background:linear-gradient(90deg, rgba(225,29,72,0.15), rgba(253,164,175,0.2)); border:1px solid rgba(251,113,133,0.4); border-radius:6px; padding:3px 6px;">
+              <input type="checkbox" id="detail-rose-checkbox" style="accent-color:#e11d48; width:18px; height:18px;">
+              🌹 穿戴/脱下 荆棘玫瑰皮肤
+            </label>
+            <label id="wardrobe-wisteria" style="display:none; align-items:center; gap:8px; font-weight:700; color:#a78bfa; cursor:pointer; background:linear-gradient(90deg, rgba(124,58,237,0.15), rgba(221,214,254,0.2)); border:1px solid rgba(167,139,250,0.4); border-radius:6px; padding:3px 6px;">
+              <input type="checkbox" id="detail-wisteria-checkbox" style="accent-color:#8b5cf6; width:18px; height:18px;">
+              💜 穿戴/脱下 紫藤花语皮肤
+            </label>
             <label id="wardrobe-grad" style="display:none; align-items:center; gap:8px; font-weight:700; color:#f1c40f; cursor:pointer;">
               <input type="checkbox" id="detail-grad-checkbox" style="accent-color:#f1c40f; width:18px; height:18px;">
               🎓 穿戴/脱下 学霸博士帽
@@ -1677,12 +1689,12 @@
   <!-- Firebase Realtime Database SDK (Compat v9) -->
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
-  <script src="js/firebase_sync.js?v=6.0.9"></script>
-  <script src="js/sound.js?v=6.0.9"></script>
-  <script src="js/confetti.js?v=6.0.9"></script>
-  <script src="js/dino_data.js?v=6.0.9"></script>
-  <script src="js/storage.js?v=6.0.9"></script>
-  <script src="js/app.js?v=6.0.9"></script>
+  <script src="js/firebase_sync.js?v=6.1.0"></script>
+  <script src="js/sound.js?v=6.1.0"></script>
+  <script src="js/confetti.js?v=6.1.0"></script>
+  <script src="js/dino_data.js?v=6.1.0"></script>
+  <script src="js/storage.js?v=6.1.0"></script>
+  <script src="js/app.js?v=6.1.0"></script>
 
   <!-- 🎮 DinoClass Welcome Play Gate Splash Overlay -->
   <div class="welcome-overlay" id="welcome-gate">
@@ -1706,7 +1718,7 @@
     }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('service-worker.js?v=6.0.9')
+        navigator.serviceWorker.register('service-worker.js?v=6.1.0')
           .then(reg => {
             console.log('DinoClass PWA ServiceWorker registered:', reg.scope);
             if (typeof reg.update === 'function') reg.update();

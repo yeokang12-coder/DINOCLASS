@@ -2098,6 +2098,9 @@ class DinoApp {
     if (itemId === 'item_mecha_zero_skin') return !!this.shopTryOnEquipped.mecha_zero_skin;
     if (itemId === 'item_crimson_drone_skin') return !!this.shopTryOnEquipped.crimson_drone_skin;
     if (itemId === 'item_titan_katana_skin') return !!this.shopTryOnEquipped.titan_katana_skin;
+    if (itemId === 'item_sakura_skin') return !!this.shopTryOnEquipped.sakura_skin;
+    if (itemId === 'item_rose_skin') return !!this.shopTryOnEquipped.rose_skin;
+    if (itemId === 'item_wisteria_skin') return !!this.shopTryOnEquipped.wisteria_skin;
     if (itemId === 'item_grad_cap') return !!this.shopTryOnEquipped.grad_cap;
     if (itemId === 'item_hw_side_bow') return !!this.shopTryOnEquipped.hw_side_bow;
     if (itemId === 'item_hw_astronaut') return !!this.shopTryOnEquipped.hw_astronaut;
@@ -2150,6 +2153,9 @@ class DinoApp {
         this.shopTryOnEquipped.mecha_zero_skin = false;
         this.shopTryOnEquipped.crimson_drone_skin = false;
         this.shopTryOnEquipped.titan_katana_skin = false;
+        this.shopTryOnEquipped.sakura_skin = false;
+        this.shopTryOnEquipped.rose_skin = false;
+        this.shopTryOnEquipped.wisteria_skin = false;
       }
       this.shopTryOnEquipped.chroma_gold = willEnable;
     } else if (itemId === 'item_lava_skin') {
@@ -2165,6 +2171,9 @@ class DinoApp {
         this.shopTryOnEquipped.mecha_zero_skin = false;
         this.shopTryOnEquipped.crimson_drone_skin = false;
         this.shopTryOnEquipped.titan_katana_skin = false;
+        this.shopTryOnEquipped.sakura_skin = false;
+        this.shopTryOnEquipped.rose_skin = false;
+        this.shopTryOnEquipped.wisteria_skin = false;
       }
       if (this.shopTryOnEquipped.lava_skin && this.shopTryOnEquipped.frost_skin) {
         this.shopTryOnEquipped.frostfire_skin = true;
@@ -2184,6 +2193,9 @@ class DinoApp {
         this.shopTryOnEquipped.mecha_zero_skin = false;
         this.shopTryOnEquipped.crimson_drone_skin = false;
         this.shopTryOnEquipped.titan_katana_skin = false;
+        this.shopTryOnEquipped.sakura_skin = false;
+        this.shopTryOnEquipped.rose_skin = false;
+        this.shopTryOnEquipped.wisteria_skin = false;
       }
       if (this.shopTryOnEquipped.lava_skin && this.shopTryOnEquipped.frost_skin) {
         this.shopTryOnEquipped.frostfire_skin = true;
@@ -2202,6 +2214,9 @@ class DinoApp {
         this.shopTryOnEquipped.mecha_zero_skin = false;
         this.shopTryOnEquipped.crimson_drone_skin = false;
         this.shopTryOnEquipped.titan_katana_skin = false;
+        this.shopTryOnEquipped.sakura_skin = false;
+        this.shopTryOnEquipped.rose_skin = false;
+        this.shopTryOnEquipped.wisteria_skin = false;
       }
       this.shopTryOnEquipped.angel_skin = willEnable;
       if (this.shopTryOnEquipped.angel_skin && this.shopTryOnEquipped.fallen_skin) {
@@ -2223,6 +2238,9 @@ class DinoApp {
         this.shopTryOnEquipped.mecha_zero_skin = false;
         this.shopTryOnEquipped.crimson_drone_skin = false;
         this.shopTryOnEquipped.titan_katana_skin = false;
+        this.shopTryOnEquipped.sakura_skin = false;
+        this.shopTryOnEquipped.rose_skin = false;
+        this.shopTryOnEquipped.wisteria_skin = false;
       }
       this.shopTryOnEquipped.unicorn_skin = willEnable;
     } else if (itemId === 'item_rainbow_skin') {
@@ -2239,6 +2257,9 @@ class DinoApp {
         this.shopTryOnEquipped.mecha_zero_skin = false;
         this.shopTryOnEquipped.crimson_drone_skin = false;
         this.shopTryOnEquipped.titan_katana_skin = false;
+        this.shopTryOnEquipped.sakura_skin = false;
+        this.shopTryOnEquipped.rose_skin = false;
+        this.shopTryOnEquipped.wisteria_skin = false;
       }
       this.shopTryOnEquipped.rainbow_skin = willEnable;
     } else if (itemId === 'item_fallen_skin') {
@@ -2254,6 +2275,9 @@ class DinoApp {
         this.shopTryOnEquipped.mecha_zero_skin = false;
         this.shopTryOnEquipped.crimson_drone_skin = false;
         this.shopTryOnEquipped.titan_katana_skin = false;
+        this.shopTryOnEquipped.sakura_skin = false;
+        this.shopTryOnEquipped.rose_skin = false;
+        this.shopTryOnEquipped.wisteria_skin = false;
       }
       if (this.shopTryOnEquipped.angel_skin && this.shopTryOnEquipped.fallen_skin) {
         this.shopTryOnEquipped.chaos_skin = true;
@@ -2274,6 +2298,9 @@ class DinoApp {
         this.shopTryOnEquipped.chaos_skin = false;
         this.shopTryOnEquipped.crimson_drone_skin = false;
         this.shopTryOnEquipped.titan_katana_skin = false;
+        this.shopTryOnEquipped.sakura_skin = false;
+        this.shopTryOnEquipped.rose_skin = false;
+        this.shopTryOnEquipped.wisteria_skin = false;
       }
       this.shopTryOnEquipped.mecha_zero_skin = willEnable;
     } else if (itemId === 'item_crimson_drone_skin') {
@@ -2290,6 +2317,9 @@ class DinoApp {
         this.shopTryOnEquipped.chaos_skin = false;
         this.shopTryOnEquipped.mecha_zero_skin = false;
         this.shopTryOnEquipped.titan_katana_skin = false;
+        this.shopTryOnEquipped.sakura_skin = false;
+        this.shopTryOnEquipped.rose_skin = false;
+        this.shopTryOnEquipped.wisteria_skin = false;
       }
       this.shopTryOnEquipped.crimson_drone_skin = willEnable;
     } else if (itemId === 'item_titan_katana_skin') {
@@ -2308,6 +2338,25 @@ class DinoApp {
         this.shopTryOnEquipped.crimson_drone_skin = false;
       }
       this.shopTryOnEquipped.titan_katana_skin = willEnable;
+    } else if (itemId === 'item_sakura_skin' || itemId === 'item_rose_skin' || itemId === 'item_wisteria_skin') {
+      const key = itemId.replace('item_', '');
+      const willEnable = !this.shopTryOnEquipped[key];
+      this.shopTryOnEquipped.chroma_gold = false;
+      this.shopTryOnEquipped.lava_skin = false;
+      this.shopTryOnEquipped.frost_skin = false;
+      this.shopTryOnEquipped.frostfire_skin = false;
+      this.shopTryOnEquipped.angel_skin = false;
+      this.shopTryOnEquipped.unicorn_skin = false;
+      this.shopTryOnEquipped.rainbow_skin = false;
+      this.shopTryOnEquipped.fallen_skin = false;
+      this.shopTryOnEquipped.chaos_skin = false;
+      this.shopTryOnEquipped.mecha_zero_skin = false;
+      this.shopTryOnEquipped.crimson_drone_skin = false;
+      this.shopTryOnEquipped.titan_katana_skin = false;
+      this.shopTryOnEquipped.sakura_skin = false;
+      this.shopTryOnEquipped.rose_skin = false;
+      this.shopTryOnEquipped.wisteria_skin = false;
+      this.shopTryOnEquipped[key] = willEnable;
     } else if (itemId === 'item_grad_cap') {
       this.shopTryOnEquipped.grad_cap = !this.shopTryOnEquipped.grad_cap;
     } else if (itemId.startsWith('item_hw_')) {
@@ -2497,6 +2546,9 @@ class DinoApp {
     if (this.shopTryOnEquipped.mecha_zero_skin) activeNames.push('🪽 零式 · 量子光之翼');
     if (this.shopTryOnEquipped.crimson_drone_skin) activeNames.push('🛰️ 绯红 · 浮游刃矩阵');
     if (this.shopTryOnEquipped.titan_katana_skin) activeNames.push('⚔️ 黑金 · 合金可变战刃');
+    if (this.shopTryOnEquipped.sakura_skin) activeNames.push('🌸 落樱幻灵');
+    if (this.shopTryOnEquipped.rose_skin) activeNames.push('🌹 荆棘玫瑰');
+    if (this.shopTryOnEquipped.wisteria_skin) activeNames.push('💜 紫藤花语');
     if (this.shopTryOnEquipped.grad_cap) activeNames.push('🎓 博士帽');
     if (this.shopTryOnHasFireworks) activeNames.push('🎇 璀璨烟火');
     if (this.shopTryOnHasDialogue) activeNames.push('💬 专属台词');
@@ -2558,6 +2610,13 @@ class DinoApp {
         tierTag: '🪙 120 分 · 殿堂至尊',
         desc: '未来纪元纳米装甲与独立科技武装翼，班级最高荣耀象征',
         class: 'skin-series-mecha'
+      },
+      {
+        key: 'flower',
+        title: '🌸 第五档：花语仙踪系列',
+        tierTag: '🪙 110 分 · 传说级',
+        desc: '落樱之温柔、玫瑰之炽烈、紫藤之梦幻——三款各具辨识度的花瓣翼神兽',
+        class: 'skin-series-flower'
       }
     ];
 
@@ -2782,7 +2841,7 @@ class DinoApp {
     student.earned = student.earned || {};
 
     const stateKey = itemId.replace('item_', '').replace('companion_fairy', 'fairy');
-    const fullBodySkinKeys = ['chroma_gold', 'lava_skin', 'frost_skin', 'angel_skin', 'unicorn_skin', 'frostfire_skin', 'rainbow_skin', 'fallen_skin', 'chaos_skin', 'mecha_zero_skin', 'crimson_drone_skin', 'titan_katana_skin'];
+    const fullBodySkinKeys = ['chroma_gold', 'lava_skin', 'frost_skin', 'angel_skin', 'unicorn_skin', 'frostfire_skin', 'rainbow_skin', 'fallen_skin', 'chaos_skin', 'mecha_zero_skin', 'crimson_drone_skin', 'titan_katana_skin', 'sakura_skin', 'rose_skin', 'wisteria_skin'];
 
     // ── CHECK IF PERMANENT ITEM IS ALREADY OWNED (Direct Free Re-equip) ──
     if (item.durationDays === 0) {
@@ -2874,6 +2933,7 @@ class DinoApp {
       'item_cyber_circle', 'item_sakura_circle', 'item_companion_fairy', 'item_chroma_gold',
       'item_lava_skin', 'item_frost_skin', 'item_angel_skin', 'item_unicorn_skin', 'item_rainbow_skin',
       'item_fallen_skin', 'item_mecha_zero_skin', 'item_crimson_drone_skin', 'item_titan_katana_skin',
+      'item_sakura_skin', 'item_rose_skin', 'item_wisteria_skin',
       'item_grad_cap',
       'item_hw_side_bow', 'item_hw_astronaut', 'item_hw_cyber_visor', 'item_hw_sprout',
       'item_hw_magician', 'item_hw_explorer', 'item_hw_cat_ears', 'item_hw_tiara', 'item_hw_chef'
@@ -3043,6 +3103,9 @@ class DinoApp {
       setupItem('mecha_zero', student.earned.mecha_zero_skin, student.equipped.mecha_zero_skin);
       setupItem('crimson_drone', student.earned.crimson_drone_skin, student.equipped.crimson_drone_skin);
       setupItem('titan_katana', student.earned.titan_katana_skin, student.equipped.titan_katana_skin);
+      setupItem('sakura', student.earned.sakura_skin, student.equipped.sakura_skin);
+      setupItem('rose', student.earned.rose_skin, student.equipped.rose_skin);
+      setupItem('wisteria', student.earned.wisteria_skin, student.equipped.wisteria_skin);
       setupItem('grad', student.earned.grad_cap, student.equipped.grad_cap);
       setupItem('hw_side_bow', student.earned.hw_side_bow, student.equipped.hw_side_bow);
       setupItem('hw_astronaut', student.earned.hw_astronaut, student.equipped.hw_astronaut);
@@ -3163,6 +3226,9 @@ class DinoApp {
     const mechaZeroCb = getCb('mecha_zero');
     const crimsonDroneCb = getCb('crimson_drone');
     const titanKatanaCb = getCb('titan_katana');
+    const sakuraCb = getCb('sakura');
+    const roseCb = getCb('rose');
+    const wisteriaCb = getCb('wisteria');
     const gradCb = getCb('grad');
     const hwSideBowCb = getCb('hw_side_bow');
     const hwAstronautCb = getCb('hw_astronaut');
@@ -3207,6 +3273,9 @@ class DinoApp {
     student.equipped.mecha_zero_skin = mechaZeroCb && student.earned.mecha_zero_skin ? mechaZeroCb.checked : false;
     student.equipped.crimson_drone_skin = crimsonDroneCb && student.earned.crimson_drone_skin ? crimsonDroneCb.checked : false;
     student.equipped.titan_katana_skin = titanKatanaCb && student.earned.titan_katana_skin ? titanKatanaCb.checked : false;
+    student.equipped.sakura_skin = sakuraCb && student.earned.sakura_skin ? sakuraCb.checked : false;
+    student.equipped.rose_skin = roseCb && student.earned.rose_skin ? roseCb.checked : false;
+    student.equipped.wisteria_skin = wisteriaCb && student.earned.wisteria_skin ? wisteriaCb.checked : false;
 
     if (gradCb && student.earned.grad_cap) student.equipped.grad_cap = gradCb.checked;
     if (hwSideBowCb && student.earned.hw_side_bow) student.equipped.hw_side_bow = hwSideBowCb.checked;
